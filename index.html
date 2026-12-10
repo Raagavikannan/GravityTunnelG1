@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a18">
+  <meta name="description" content="Run the ring. Flip gravity. Escape the tunnel.">
+  <title>GRAVITY TUNNEL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Gravity Tunnel home" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">◉</span>
+        <span>GRAVITY<span class="brand-accent">/</span>TUNNEL</span>
+      </a>
+      <div class="topbar-status"><span class="live-dot"></span> SYSTEM ONLINE</div>
+    </header>
+
+    <section class="game-frame" aria-label="Gravity Tunnel game">
+      <canvas id="game-canvas" aria-label="Gravity Tunnel gameplay"></canvas>
+
+      <section class="hud" id="hud" aria-label="Game status" hidden>
+        <div class="hud-card"><span class="hud-label">SCORE</span><strong id="score-value">000000</strong></div>
+        <div class="hud-card hud-level"><span class="hud-label">SECTOR</span><strong id="level-value">01 / TRAINING</strong></div>
+        <div class="hud-card"><span class="hud-label">TIME</span><strong id="timer-value">—</strong></div>
+        <div class="hud-card hud-status"><span class="hud-label">RUNNER</span><strong id="player-status">READY</strong></div>
+        <div class="hud-card hud-gravity"><span class="hud-label">GRAVITY</span><strong id="gravity-value">INNER ↘</strong></div>
+        <button class="pause-button" id="pause-button" type="button" aria-label="Pause game">Ⅱ</button>
+      </section>
+
+      <section class="overlay" id="overlay" aria-live="polite">
+        <div class="panel menu-panel" id="menu-panel">
+          <div class="eyebrow"><span class="eyebrow-line"></span> RUN THE RING. FLIP THE RULES.</div>
+          <h1>GRAVITY<br><span>TUNNEL</span></h1>
+          <p class="panel-copy">A new direction is only a keypress away.<br>Find your line. Outrun the loop.</p>
+          <div class="menu-actions">
+            <button class="button button-primary" id="play-button" type="button"><span>▶</span> PLAY</button>
+            <button class="button button-secondary" id="levels-button" type="button">LEVEL SELECT</button>
+            <button class="button button-secondary" id="instructions-button" type="button">HOW TO PLAY</button>
+            <button class="button button-quiet" id="restart-button" type="button">↻ RESTART RUN</button>
+          </div>
+          <div class="menu-foot"><span>01 — 02</span><span>NO CHECKPOINTS. JUST MOMENTUM.</span></div>
+        </div>
+
+        <div class="panel compact-panel" id="levels-panel" hidden>
+          <div class="eyebrow"><span class="eyebrow-line"></span> CHOOSE YOUR SECTOR</div>
+          <h2>SELECT LEVEL</h2>
+          <button class="level-option" data-level="1" type="button">
+            <span class="level-number">01</span><span class="level-description"><strong>TRAINING LOOP</strong><small>Learn the pull. No timer. One clean lap.</small></span><span class="level-arrow">→</span>
+          </button>
+          <button class="level-option" data-level="2" type="button">
+            <span class="level-number">02</span><span class="level-description"><strong>FLUX RUN</strong><small>Moving blockers. Two laps. Keep your timing.</small></span><span class="level-arrow">→</span>
+          </button>
+          <button class="button button-quiet back-button" id="levels-back" type="button">← BACK</button>
+        </div>
+
+        <div class="panel compact-panel" id="instructions-panel" hidden>
+          <div class="eyebrow"><span class="eyebrow-line"></span> QUICK BRIEFING</div>
+          <h2>FLIP TO SURVIVE</h2>
+          <p class="panel-copy instruction-copy">Your runner loops automatically. Blockers occupy one of the tunnel's two lanes. Switch lanes before you hit one.</p>
+          <div class="control-list">
+            <div><kbd>SPACE</kbd><span>Flip gravity to the other lane</span></div>
+            <div><kbd>ESC</kbd><span>Pause or resume the run</span></div>
+            <div><kbd>R</kbd><span>Restart the current level</span></div>
+            <div><kbd>ENTER</kbd><span>Start or continue</span></div>
+          </div>
+          <button class="button button-primary back-button" id="instructions-back" type="button">GOT IT</button>
+        </div>
+
+        <div class="panel compact-panel result-panel" id="result-panel" hidden>
+          <div class="eyebrow"><span class="eyebrow-line"></span><span id="result-kicker">RUN COMPLETE</span></div>
+          <h2 id="result-title">SECTOR CLEAR</h2>
+          <p class="panel-copy" id="result-copy"></p>
+          <div class="result-score">FINAL SCORE <strong id="result-score">000000</strong></div>
+          <div class="result-actions" id="result-actions"></div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>GRAVITY TUNNEL <span class="footer-dim">/ ARCADE SYSTEMS 2049</span></span>
+      <span class="footer-controls"><kbd>SPACE</kbd> FLIP <i></i> <kbd>ESC</kbd> PAUSE</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

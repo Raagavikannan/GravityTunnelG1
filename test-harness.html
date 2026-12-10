@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Local game checks</title>
+<pre id="results">Loading game…</pre>
+<script>
+(async () => {
+  const html = await fetch("index.html").then(response => response.text());
+  document.open();
+  const gameScript = '<script src="script.js">' + "</" + "script>";
+  const clockScript = '<script src="test-clock.js">' + "</" + "script>";
+  const runnerScript = '<script src="test-runner.js">' + "</" + "script>";
+  const gamePage = html
+    .replace(gameScript, clockScript + gameScript)
+    .replace("</body>", runnerScript + "</body>");
+  document.write(gamePage);
+  document.close();
+})();
+</script>
